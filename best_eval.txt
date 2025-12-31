@@ -1,0 +1,7 @@
+[2025-12-26 17:39:18] NEW BEST
+  baseline_avg_totalQ=50.4033
+  ppo_avg_totalQ=104.5611
+  baseline_avg_stopped=50.4033
+  ppo_avg_stopped=104.5611
+  seed=123 seconds=60.0
+  saved=best_ppo.pt

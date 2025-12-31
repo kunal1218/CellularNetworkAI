@@ -1,0 +1,8 @@
+[2025-12-26 20:42:10] NEW BEST
+rollout=39
+baseline_avg_totalQ=43.8300
+ppo_avg_totalQ=44.0844
+baseline_avg_stopped=43.8300
+ppo_avg_stopped=44.0844
+seed=123 seconds=60.0
+saved=checkpoints/best_ppo.pt
