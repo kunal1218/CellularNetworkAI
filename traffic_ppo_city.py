@@ -3,7 +3,7 @@ import random
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Tuple, Dict
+from typing import Callable, List, Tuple, Dict
 
 import numpy as np
 import pygame
@@ -642,7 +642,8 @@ def load_checkpoint(path: Path, model: nn.Module, optimizer: optim.Optimizer = N
 # =============================
 @torch.no_grad()
 def evaluate_fixed(env_base: CityEnv, env_rl: CityEnv, model: SharedActorCritic,
-                   eval_seed: int = EVAL_SEED, seconds: float = EVAL_SECONDS) -> dict:
+                   eval_seed: int = EVAL_SEED, seconds: float = EVAL_SECONDS,
+                   *, on_step: Callable[[int, int], None] | None = None) -> dict:
     was_training = model.training
     model.eval()
     try:
@@ -655,14 +656,17 @@ def evaluate_fixed(env_base: CityEnv, env_rl: CityEnv, model: SharedActorCritic,
         rng = random.Random(eval_seed)
         steps = int(seconds / DT)
         n_agents = env_rl.n_agents
+        agent_ids = torch.arange(n_agents, device=DEVICE, dtype=torch.long)
+        arrivals = 0
 
         base_totalQ_sum = 0.0
         rl_totalQ_sum = 0.0
         base_stopped_sum = 0.0
         rl_stopped_sum = 0.0
 
-        for _ in range(steps):
+        for step in range(1, steps + 1):
             spawns = sample_spawns(DT, rng)
+            arrivals += len(spawns)
             for c in spawns:
                 env_base.add_car(Car(**c.__dict__))
                 env_rl.add_car(Car(**c.__dict__))
@@ -672,7 +676,6 @@ def evaluate_fixed(env_base: CityEnv, env_rl: CityEnv, model: SharedActorCritic,
 
             obs = env_rl._get_obs()
             obs_t = torch.as_tensor(obs, device=DEVICE, dtype=torch.float32)
-            agent_ids = torch.arange(n_agents, device=DEVICE, dtype=torch.long)
             logits, _ = model(obs_t, agent_ids)
             actions = torch.argmax(logits, dim=1).cpu().numpy()
             env_rl.step(actions, DT)
@@ -681,6 +684,8 @@ def evaluate_fixed(env_base: CityEnv, env_rl: CityEnv, model: SharedActorCritic,
             rl_totalQ_sum += float(env_rl.local_queue.sum())
             base_stopped_sum += sum(1 for car in env_base.cars if car.stopped)
             rl_stopped_sum += sum(1 for car in env_rl.cars if car.stopped)
+            if on_step is not None:
+                on_step(step, arrivals)
 
         return {
             "baseline_avg_totalQ": base_totalQ_sum / steps,

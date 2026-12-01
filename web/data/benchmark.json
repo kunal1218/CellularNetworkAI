@@ -1,0 +1,364 @@
+{
+  "candidateSha": "be009799f0bff15635d826861ad666b44e34786f859c066fcafe6550bd062320",
+  "legacySha": "7861b260eac6e56f0d5b86ab320911512c130aa3da71bfb7e81560ea20fcf1af",
+  "secondsPerRun": 60.0,
+  "winsAgainstControl": 24,
+  "winsAgainstLegacy": 24,
+  "reductionVsControl": 27.875308346037187,
+  "pairedBootstrap95": [
+    25.03055668153523,
+    30.679674129367086
+  ],
+  "means": {
+    "control": {
+      "meanStopped": 39.2063425925926,
+      "meanExited": 212.91666666666666
+    },
+    "legacy": {
+      "meanStopped": 40.25194444444444,
+      "meanExited": 212.875
+    },
+    "directional": {
+      "meanStopped": 28.277453703703703,
+      "meanExited": 224.45833333333334
+    }
+  },
+  "runs": [
+    {
+      "seed": 52001,
+      "arrivals": 318,
+      "meanStopped": {
+        "control": 36.147777777777776,
+        "legacy": 38.03666666666667,
+        "directional": 21.307777777777776
+      },
+      "exited": {
+        "control": 201,
+        "legacy": 196,
+        "directional": 214
+      }
+    },
+    {
+      "seed": 52002,
+      "arrivals": 332,
+      "meanStopped": {
+        "control": 38.102222222222224,
+        "legacy": 38.937777777777775,
+        "directional": 29.55666666666667
+      },
+      "exited": {
+        "control": 219,
+        "legacy": 215,
+        "directional": 225
+      }
+    },
+    {
+      "seed": 52003,
+      "arrivals": 343,
+      "meanStopped": {
+        "control": 41.66,
+        "legacy": 44.72222222222222,
+        "directional": 32.39
+      },
+      "exited": {
+        "control": 243,
+        "legacy": 237,
+        "directional": 242
+      }
+    },
+    {
+      "seed": 52004,
+      "arrivals": 315,
+      "meanStopped": {
+        "control": 32.80888888888889,
+        "legacy": 39.144444444444446,
+        "directional": 23.153333333333332
+      },
+      "exited": {
+        "control": 194,
+        "legacy": 195,
+        "directional": 204
+      }
+    },
+    {
+      "seed": 52005,
+      "arrivals": 336,
+      "meanStopped": {
+        "control": 40.67888888888889,
+        "legacy": 42.44444444444444,
+        "directional": 30.376666666666665
+      },
+      "exited": {
+        "control": 200,
+        "legacy": 192,
+        "directional": 204
+      }
+    },
+    {
+      "seed": 52006,
+      "arrivals": 355,
+      "meanStopped": {
+        "control": 43.14333333333333,
+        "legacy": 42.47555555555556,
+        "directional": 30.86111111111111
+      },
+      "exited": {
+        "control": 233,
+        "legacy": 239,
+        "directional": 242
+      }
+    },
+    {
+      "seed": 52007,
+      "arrivals": 344,
+      "meanStopped": {
+        "control": 42.19555555555556,
+        "legacy": 42.93222222222222,
+        "directional": 30.72
+      },
+      "exited": {
+        "control": 221,
+        "legacy": 217,
+        "directional": 230
+      }
+    },
+    {
+      "seed": 52008,
+      "arrivals": 325,
+      "meanStopped": {
+        "control": 41.12888888888889,
+        "legacy": 40.92777777777778,
+        "directional": 26.032222222222224
+      },
+      "exited": {
+        "control": 197,
+        "legacy": 201,
+        "directional": 230
+      }
+    },
+    {
+      "seed": 52009,
+      "arrivals": 338,
+      "meanStopped": {
+        "control": 39.144444444444446,
+        "legacy": 40.632222222222225,
+        "directional": 34.92333333333333
+      },
+      "exited": {
+        "control": 218,
+        "legacy": 226,
+        "directional": 226
+      }
+    },
+    {
+      "seed": 52010,
+      "arrivals": 345,
+      "meanStopped": {
+        "control": 43.733333333333334,
+        "legacy": 46.413333333333334,
+        "directional": 30.371111111111112
+      },
+      "exited": {
+        "control": 242,
+        "legacy": 232,
+        "directional": 254
+      }
+    },
+    {
+      "seed": 52011,
+      "arrivals": 309,
+      "meanStopped": {
+        "control": 34.263333333333335,
+        "legacy": 35.656666666666666,
+        "directional": 24.505555555555556
+      },
+      "exited": {
+        "control": 204,
+        "legacy": 212,
+        "directional": 224
+      }
+    },
+    {
+      "seed": 52012,
+      "arrivals": 338,
+      "meanStopped": {
+        "control": 41.62111111111111,
+        "legacy": 43.96222222222222,
+        "directional": 31.75
+      },
+      "exited": {
+        "control": 210,
+        "legacy": 207,
+        "directional": 217
+      }
+    },
+    {
+      "seed": 52013,
+      "arrivals": 324,
+      "meanStopped": {
+        "control": 37.85777777777778,
+        "legacy": 36.974444444444444,
+        "directional": 27.121111111111112
+      },
+      "exited": {
+        "control": 197,
+        "legacy": 198,
+        "directional": 213
+      }
+    },
+    {
+      "seed": 52014,
+      "arrivals": 363,
+      "meanStopped": {
+        "control": 49.55111111111111,
+        "legacy": 47.33222222222222,
+        "directional": 37.818888888888885
+      },
+      "exited": {
+        "control": 237,
+        "legacy": 243,
+        "directional": 258
+      }
+    },
+    {
+      "seed": 52015,
+      "arrivals": 371,
+      "meanStopped": {
+        "control": 43.56666666666667,
+        "legacy": 48.123333333333335,
+        "directional": 32.45444444444445
+      },
+      "exited": {
+        "control": 239,
+        "legacy": 238,
+        "directional": 252
+      }
+    },
+    {
+      "seed": 52016,
+      "arrivals": 301,
+      "meanStopped": {
+        "control": 31.926666666666666,
+        "legacy": 35.36555555555555,
+        "directional": 20.343333333333334
+      },
+      "exited": {
+        "control": 201,
+        "legacy": 200,
+        "directional": 213
+      }
+    },
+    {
+      "seed": 52017,
+      "arrivals": 313,
+      "meanStopped": {
+        "control": 35.221111111111114,
+        "legacy": 36.806666666666665,
+        "directional": 28.284444444444443
+      },
+      "exited": {
+        "control": 196,
+        "legacy": 199,
+        "directional": 197
+      }
+    },
+    {
+      "seed": 52018,
+      "arrivals": 353,
+      "meanStopped": {
+        "control": 41.19555555555556,
+        "legacy": 44.54,
+        "directional": 34.077777777777776
+      },
+      "exited": {
+        "control": 212,
+        "legacy": 207,
+        "directional": 219
+      }
+    },
+    {
+      "seed": 52019,
+      "arrivals": 324,
+      "meanStopped": {
+        "control": 44.02444444444444,
+        "legacy": 43.14,
+        "directional": 28.38222222222222
+      },
+      "exited": {
+        "control": 213,
+        "legacy": 207,
+        "directional": 236
+      }
+    },
+    {
+      "seed": 52020,
+      "arrivals": 331,
+      "meanStopped": {
+        "control": 36.282222222222224,
+        "legacy": 35.58222222222222,
+        "directional": 25.502222222222223
+      },
+      "exited": {
+        "control": 222,
+        "legacy": 223,
+        "directional": 232
+      }
+    },
+    {
+      "seed": 52021,
+      "arrivals": 332,
+      "meanStopped": {
+        "control": 43.37777777777778,
+        "legacy": 39.376666666666665,
+        "directional": 29.326666666666668
+      },
+      "exited": {
+        "control": 206,
+        "legacy": 215,
+        "directional": 228
+      }
+    },
+    {
+      "seed": 52022,
+      "arrivals": 308,
+      "meanStopped": {
+        "control": 40.992222222222225,
+        "legacy": 37.846666666666664,
+        "directional": 25.851111111111113
+      },
+      "exited": {
+        "control": 205,
+        "legacy": 209,
+        "directional": 216
+      }
+    },
+    {
+      "seed": 52023,
+      "arrivals": 312,
+      "meanStopped": {
+        "control": 33.647777777777776,
+        "legacy": 34.474444444444444,
+        "directional": 26.425555555555555
+      },
+      "exited": {
+        "control": 196,
+        "legacy": 202,
+        "directional": 205
+      }
+    },
+    {
+      "seed": 52024,
+      "arrivals": 292,
+      "meanStopped": {
+        "control": 28.68111111111111,
+        "legacy": 30.198888888888888,
+        "directional": 17.123333333333335
+      },
+      "exited": {
+        "control": 204,
+        "legacy": 199,
+        "directional": 206
+      }
+    }
+  ]
+}
