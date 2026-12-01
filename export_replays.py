@@ -9,6 +9,7 @@ from pathlib import Path
 import torch
 
 import traffic_ppo_city as traffic
+from directional_policy import load_policy
 
 ROOT = Path(__file__).resolve().parent
 HEADINGS = {"E": 0, "S": 1, "W": 2, "N": 3}
@@ -41,9 +42,7 @@ def save_json(path, value):
 
 def export(args):
     torch.set_num_threads(1)
-    model = traffic.SharedActorCritic(4, traffic.N_ACTIONS, traffic.GRID_W * traffic.GRID_H).to(traffic.DEVICE)
-    checkpoint = torch.load(args.checkpoint, map_location=traffic.DEVICE, weights_only=True)
-    model.load_state_dict(checkpoint["model"])
+    model, ppo_env, profile = load_policy(args.checkpoint)
 
     intersections = [
         traffic.intersection_pos(x, y)
@@ -56,7 +55,7 @@ def export(args):
     runs = []
     for seed in dict.fromkeys(args.seeds):
         base = Recorder(traffic.CityEnv(traffic.GRID_W, traffic.GRID_H))
-        ppo = Recorder(traffic.CityEnv(traffic.GRID_W, traffic.GRID_H))
+        ppo = Recorder(ppo_env(traffic.GRID_W, traffic.GRID_H))
         frames = []
 
         def capture(step, arrivals):
@@ -82,6 +81,7 @@ def export(args):
         "roadWidth": traffic.ROAD_WIDTH,
         "intersections": intersections,
         "checkpoint": args.checkpoint.name,
+        "profile": profile,
         "checkpointSha": hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(),
         "evaluationSeed": traffic.EVAL_SEED,
         "runs": runs,
@@ -93,7 +93,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", nargs="+", type=int, default=[traffic.EVAL_SEED, 42, 2026])
     parser.add_argument("--seconds", type=float, default=traffic.EVAL_SECONDS)
-    parser.add_argument("--checkpoint", type=Path, default=ROOT / "checkpoints" / "best_ppo.pt")
+    parser.add_argument("--checkpoint", type=Path, default=ROOT / "checkpoints" / "directional_ppo.pt")
     parser.add_argument("--output", type=Path, default=ROOT / "web" / "data")
     args = parser.parse_args()
     if not math.isfinite(args.seconds) or args.seconds < traffic.DT:

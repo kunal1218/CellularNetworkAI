@@ -11,3 +11,10 @@
 @media(min-width:1100px){.comparison{gap:17px}}
 @media(max-width:700px){.shell{width:calc(100% - 30px)}.intro{padding-top:25px}.intro p{font-size:14px}.intro .scenario-meta{font-size:10px}.strategy-head{padding:10px}.strategy-stats div{padding:7px 8px}.strategy-stats dt{font-size:10px}.analysis-head{flex-wrap:wrap}}
 @media(max-width:450px){.shell{width:calc(100% - 22px)}.intro{padding-bottom:15px}.toolbar{gap:5px}.toolbar button,.toolbar select{padding-inline:7px;min-height:32px;font-size:11px}.toolbar .play{min-width:57px}.toolbar select{padding-right:21px}.parameters{gap:7px}.parameters label{gap:4px;font-size:10px}.comparison{gap:6px}.strategy-head h2{font-size:16px}.strategy-head p{font-size:10px;line-height:1.25}.strategy-stats dt{font-size:9px;line-height:1.15;min-height:21px}.strategy-stats div{padding:6px 5px}.map-legend{gap:7px;font-size:10px}.map-legend span{gap:4px}.timeline{padding-bottom:7px}}
+.benchmark{margin-top:14px;padding:16px 17px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel)}
+.benchmark table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.benchmark th,.benchmark td{border-top:1px solid var(--line);padding:8px 5px}
+.benchmark thead th{font-size:12px;color:var(--muted)}
+.benchmark th:not(:first-child),.benchmark td{text-align:right}
+.benchmark tbody tr:last-child{color:var(--ppo)}
+.benchmark-detail{color:var(--muted);font-size:12px;margin:8px 0 3px}

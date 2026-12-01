@@ -1,6 +1,6 @@
 # CellularNetworkAI
 
-Compare a rule-based traffic controller with a trained PPO policy on the same city grid.
+Compare the rule-based traffic controller with a direction-aware PPO policy on the same city grid. The policy sees stopped and approaching vehicles separately for north/south and east/west, as well as phase age. Training uses an actuated rule for the warm start and PPO fine-tuning with a penalty for drifting away from that warm start.
 
 ## Run the website locally
 
@@ -22,8 +22,13 @@ With Python 3.12 installed, run from the repository root:
 python3.12 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
+python train_directional.py
 python export_replays.py
-python traffic_ppo_city.py
+python benchmark_policies.py
 ```
 
-The exporter loads `checkpoints/best_ppo.pt` and records the original Python evaluator for seeds 123, 42, and 2026. It uses the greedy policy and samples the maps and chart every three ticks, while computing the reported means over all ticks. Seed 123 was used for training evaluation. These examples do not establish that one controller is generally better. To regenerate after training, run the exporter again and commit the updated `web/data/` files. Run `python export_replays.py --help` for custom seeds, duration, or checkpoint.
+The trainer saves `checkpoints/directional_ppo.pt` and leaves the original checkpoint intact. The exporter loads the directional policy by default and records the original Python evaluation loop for seeds 123, 42, and 2026. It samples the maps and chart every three ticks and computes the displayed means over all ticks.
+
+Training draws traffic seeds from 10000–29999. Six separate validation seeds (42001–42006) select the checkpoint based on mean stopped vehicles. The benchmark evaluates Control, original PPO, and directional PPO on another 24 seeds (52001–52024), using identical arrivals for each matched set. The interval resamples whole matched runs. All results are from this simulator and its configured traffic distribution.
+
+Run `python export_replays.py --checkpoint checkpoints/best_ppo.pt` to export the original policy, or `python traffic_ppo_city.py` for the original desktop training demo. Run `python export_replays.py --help` for other export settings.

@@ -49,7 +49,7 @@
       </dl>
     </article>
     <article class="strategy ppo">
-      <header class="strategy-head"><div><h2><span class="strategy-mark" aria-hidden="true"></span>PPO</h2><p>Learned policy</p></div></header>
+      <header class="strategy-head"><div><h2><span class="strategy-mark" aria-hidden="true"></span>PPO</h2><p id="ppo-description">Learned policy</p></div></header>
       <canvas id="ppo-map" width="581" height="581" role="img" aria-label="Animated map using the trained PPO traffic policy">The PPO traffic map.</canvas>
       <dl class="strategy-stats">
         <div><dt>Stopped now</dt><dd id="ppo-queue">—</dd></div>
@@ -71,6 +71,15 @@
       <div class="chart-legend"><span><i class="control-line"></i>Control</span><span><i class="ppo-line"></i>PPO</span></div>
     </div>
     <canvas id="queue-chart" width="960" height="250" role="img" aria-label="Line chart of stopped vehicle counts for both controllers over time">Queue size over time.</canvas>
+  </section>
+
+  <section class="benchmark" id="benchmark" aria-labelledby="benchmark-title" hidden>
+    <div class="analysis-head"><div><h2 id="benchmark-title">Held-out evaluation</h2><p id="benchmark-summary"></p></div></div>
+    <table>
+      <thead><tr><th scope="col">Controller</th><th scope="col">Mean stopped</th><th scope="col">Mean exited</th></tr></thead>
+      <tbody id="benchmark-rows"></tbody>
+    </table>
+    <p id="benchmark-interval" class="benchmark-detail"></p>
   </section>
 
   <details class="methods">

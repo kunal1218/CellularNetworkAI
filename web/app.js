@@ -1,7 +1,8 @@
 const ui = Object.fromEntries([
   'play', 'play-icon', 'restart', 'seed', 'speed', 'playhead', 'playhead-time', 'duration', 'scenario-meta',
   'notice', 'control-map', 'ppo-map', 'control-queue', 'ppo-queue', 'control-exited', 'ppo-exited',
-  'control-mean', 'ppo-mean', 'arrivals', 'queue-chart', 'result', 'checkpoint',
+  'control-mean', 'ppo-mean', 'arrivals', 'queue-chart', 'result', 'checkpoint', 'ppo-description',
+  'benchmark', 'benchmark-summary', 'benchmark-rows', 'benchmark-interval',
 ].map(id => [id, document.getElementById(id)]));
 
 const colors = { control: '#ffb176', ppo: '#83edb8' };
@@ -242,7 +243,7 @@ async function selectRun(run) {
     const columns = new Set(manifest.intersections.map(point => point[0])).size;
     const rows = new Set(manifest.intersections.map(point => point[1])).size;
     ui['scenario-meta'].textContent = columns + ' × ' + rows + ' grid · ' + Math.round(duration) + 's replay · Seed ' + run.seed
-      + (run.seed === manifest.evaluationSeed ? ' (training eval)' : '');
+      + (run.seed === manifest.evaluationSeed ? ' (original eval seed)' : '');
     ui.notice.hidden = true;
     playbackControls.forEach(control => { control.disabled = false; });
     setPlaying(false);
@@ -277,6 +278,37 @@ ui.seed.addEventListener('change', () => {
 });
 document.addEventListener('visibilitychange', () => { lastTick = null; });
 
+async function showBenchmark() {
+  try {
+    const benchmark = await json(dataUrl('benchmark.json'));
+    if (benchmark.candidateSha !== manifest.checkpointSha) return;
+    const { runs, reductionVsControl, winsAgainstControl, pairedBootstrap95 } = benchmark;
+    const outcome = reductionVsControl >= 0 ? 'fewer' : 'more';
+    ui['benchmark-summary'].textContent = 'Directional PPO averaged ' + Math.abs(reductionVsControl).toFixed(1)
+      + '% ' + outcome + ' stopped vehicles and beat Control on ' + winsAgainstControl + ' of ' + runs.length + ' traffic seeds.';
+    const rows = [
+      ['Control', benchmark.means.control],
+      ['Original PPO', benchmark.means.legacy],
+      ['Directional PPO', benchmark.means.directional],
+    ];
+    for (const [label, stats] of rows) {
+      const row = ui['benchmark-rows'].insertRow();
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      row.append(heading);
+      row.insertCell().textContent = stats.meanStopped.toFixed(2);
+      row.insertCell().textContent = stats.meanExited.toFixed(1);
+    }
+    ui['benchmark-interval'].textContent = runs.length + ' paired ' + benchmark.secondsPerRun
+      + 's runs in the same simulator. 95% bootstrap interval for reduction vs. Control: '
+      + pairedBootstrap95.map(value => value.toFixed(1) + '%').join(' to ') + '.';
+    ui.benchmark.hidden = false;
+  } catch (error) {
+    console.warn('Held-out benchmark unavailable', error);
+  }
+}
+
 const charts = [ui['control-map'], ui['ppo-map'], ui['queue-chart']];
 const resize = new ResizeObserver(entries => {
   for (const entry of entries) surface(entry.target);
@@ -292,9 +324,13 @@ try {
   ui.duration.textContent = formatTime(duration);
   for (const run of manifest.runs) ui.seed.add(new Option(run.seed, run.seed));
   ui.seed.disabled = false;
+  const directional = manifest.profile === 'directional-v1';
+  ui['ppo-description'].textContent = directional ? 'Direction-aware learned policy' : 'Original learned policy';
   ui.checkpoint.textContent = 'Checkpoint: ' + manifest.checkpoint + ' (' + manifest.checkpointSha.slice(0, 12) + '). '
-    + 'The page replays saved results. Seed ' + manifest.evaluationSeed + ' was used during training evaluation, so it is not a held-out benchmark.';
+    + (directional ? 'The policy also sees stopped and approaching vehicles by direction and the phase age. It was initialized from a directional signal rule and then fine-tuned with PPO. ' : '')
+    + 'The available replays are separate from the held-out benchmark.';
   await selectRun(manifest.runs[0]);
+  if (directional) showBenchmark();
 } catch (error) {
   console.error(error);
   ui['scenario-meta'].textContent = 'Replay unavailable';
