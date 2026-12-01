@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101516">
+  <meta name="description" content="Compare a traffic control baseline with a trained PPO policy on the same city grid.">
+  <title>Traffic Policy Lab | Control vs. PPO</title>
+  <link rel="icon" href="./assets/signal.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell topbar-inner">
+    <div class="wordmark"><img src="./assets/signal.svg" width="27" height="27" alt=""> Traffic Policy Lab</div>
+    <a href="https://github.com/kunal1218/CellularNetworkAI">Source on GitHub</a>
+  </div>
+</header>
+<main class="shell">
+  <div class="intro">
+    <div><h1>Control <span>vs.</span> PPO</h1><p>Two signal strategies. Identical traffic arrivals.</p></div>
+    <p class="scenario-meta" id="scenario-meta">Loading the evaluation…</p>
+  </div>
+
+  <div class="toolbar" aria-label="Replay controls">
+    <button id="play" class="play" type="button" disabled><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16"><path id="play-icon" d="M4 2v12l10-6z" fill="currentColor"/></svg><span>Play</span></button>
+    <button id="restart" class="secondary" type="button" disabled>Restart</button>
+    <div class="parameters">
+      <label>Traffic seed <select id="seed" disabled></select></label>
+      <label>Speed <select id="speed" disabled><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    </div>
+  </div>
+  <div class="timeline">
+    <output id="playhead-time" for="playhead">0:00.0</output>
+    <input id="playhead" type="range" min="0" max="60" step=".01" value="0" aria-label="Replay time" disabled>
+    <span id="duration">1:00</span>
+  </div>
+  <p id="notice" role="status" hidden></p>
+
+  <section class="comparison" aria-label="Traffic comparison">
+    <article class="strategy control">
+      <header class="strategy-head"><div><h2><span class="strategy-mark" aria-hidden="true"></span>Control</h2><p>Rule-based baseline</p></div></header>
+      <canvas id="control-map" width="581" height="581" role="img" aria-label="Animated map using the rule-based traffic controller">The rule-based traffic map.</canvas>
+      <dl class="strategy-stats">
+        <div><dt>Stopped now</dt><dd id="control-queue">—</dd></div>
+        <div><dt>Exited</dt><dd id="control-exited">—</dd></div>
+        <div><dt>Mean stopped</dt><dd id="control-mean">—</dd></div>
+      </dl>
+    </article>
+    <article class="strategy ppo">
+      <header class="strategy-head"><div><h2><span class="strategy-mark" aria-hidden="true"></span>PPO</h2><p>Learned policy</p></div></header>
+      <canvas id="ppo-map" width="581" height="581" role="img" aria-label="Animated map using the trained PPO traffic policy">The PPO traffic map.</canvas>
+      <dl class="strategy-stats">
+        <div><dt>Stopped now</dt><dd id="ppo-queue">—</dd></div>
+        <div><dt>Exited</dt><dd id="ppo-exited">—</dd></div>
+        <div><dt>Mean stopped</dt><dd id="ppo-mean">—</dd></div>
+      </dl>
+    </article>
+  </section>
+  <div class="map-legend" aria-label="Traffic map legend">
+    <span><i class="moving-car"></i> Moving vehicle</span>
+    <span><i class="stopped-car"></i> Stopped vehicle</span>
+    <span><i class="phase-mark"></i> Green direction</span>
+    <span id="arrivals">0 shared arrivals</span>
+  </div>
+
+  <section class="analysis-panel" aria-labelledby="queue-title">
+    <div class="analysis-head">
+      <div><h2 id="queue-title">Stopped vehicles over time</h2><p id="result">Compare queue sizes across the selected run.</p></div>
+      <div class="chart-legend"><span><i class="control-line"></i>Control</span><span><i class="ppo-line"></i>PPO</span></div>
+    </div>
+    <canvas id="queue-chart" width="960" height="250" role="img" aria-label="Line chart of stopped vehicle counts for both controllers over time">Queue size over time.</canvas>
+  </section>
+
+  <details class="methods">
+    <summary>How this comparison works</summary>
+    <p>Both controllers start with an empty grid and receive the same seeded arrivals on every simulation tick. The control uses queue pressure, timing limits and a coordinated phase preference. PPO chooses whether to request a phase change using the saved checkpoint. Both obey the same minimum green time.</p>
+    <p>Mean stopped averages the stopped vehicle count over every simulation tick. Exited counts vehicles that passed the simulator’s exit bounds. The chart and maps sample those ticks for playback.</p>
+    <p id="checkpoint">The page replays recorded evaluations from the project. It does not train a model in the browser.</p>
+  </details>
+</main>
+</body>
+</html>
